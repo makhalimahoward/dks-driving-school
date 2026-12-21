@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D.K.S Driving School</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Website for a driving school with its services and prices, a lesson cost planner, contact details and a Highway Code practice test covering road signs, right of way and driving rules. Green, red and black styling taken from the school's flyer. Also called a learner driver quiz or driving school site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a dark green hero band with the offer panel, then light sections divided by the flyer's red / black / green stripe. */
+:root{
+  --bg:#F4F5EF; --surface:#FFFFFF; --ink:#12201A; --muted:#4F6157; --line:#D8DDD2;
+  --red:#D3121E; --on-red:#FFFFFF; --red-text:#B80F1A; --green:#13803D; --on-green:#FFFFFF; --green-text:#0F6B32; --sun:#FFD21F;
+  --hero:#0E2A1C; --hero-ink:#F4F5EF; --hero-muted:#B9CBBE;
+  --card:#FFFFFF; --card-ink:#12201A;
+  --ok-bg:#E3F5EA; --ok-ink:#0C5A2B; --bad-bg:#FCE7E8; --bad-ink:#8E0E16; --note-bg:#FFF6D6; --note-ink:#5A4700;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1510; --surface:#13221A; --ink:#EDF1EA; --muted:#9DB0A4; --line:#24382D;
+    --red-text:#FF7A82; --green-text:#58D68D; --hero:#08180F;
+    --ok-bg:#12351F; --ok-ink:#8CE3AE; --bad-bg:#3A1519; --bad-ink:#FFB3B8; --note-bg:#33290A; --note-ink:#F5D774;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1510; --surface:#13221A; --ink:#EDF1EA; --muted:#9DB0A4; --line:#24382D;
+  --red-text:#FF7A82; --green-text:#58D68D; --hero:#08180F;
+  --ok-bg:#12351F; --ok-ink:#8CE3AE; --bad-bg:#3A1519; --bad-ink:#FFB3B8; --note-bg:#33290A; --note-ink:#F5D774;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% 0 -10%;height:6px;background:repeating-linear-gradient(90deg,var(--sun) 0 38px,transparent 38px 76px);opacity:.55}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:42px;height:42px;flex:none}
+.brand b{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted);font-weight:600}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+.links a{text-decoration:none;padding:6px 0;color:var(--hero-muted)}
+.links a:hover{color:var(--hero-ink)}
+.heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-block:28px 56px}
+.hero h1{font-size:clamp(3.4rem,11vw,6.6rem);color:var(--hero-ink)}
+.hero h1 span{display:block;font-size:.4em;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-top:6px}
+.hero .eyebrow{color:var(--sun);margin-bottom:10px}
+.hero .lede{max-width:34rem;margin-top:18px;font-size:1.12rem;color:var(--hero-muted)}
+.hero .lede b{color:var(--hero-ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 1rem var(--body);padding:13px 22px;border-radius:8px;background:var(--red);color:var(--on-red);text-decoration:none;min-height:46px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.green{background:var(--green);color:var(--on-green)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.offer{background:var(--card);color:var(--card-ink);border-radius:14px;padding:22px 22px 20px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.35);border-top:10px solid var(--red)}
+.offer .lp{position:absolute;right:16px;top:-34px;width:64px;height:64px;transform:rotate(7deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.offer .tag{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1.1rem}
+.offer .big{font-family:var(--display);font-weight:800;font-size:clamp(4rem,14vw,6rem);line-height:.95;color:#C3101B}
+.offer .once{display:inline-block;background:var(--green);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.08em;padding:3px 18px;border-radius:6px;font-size:1.25rem}
+.offer ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.offer li{display:flex;gap:10px;align-items:flex-start;font-weight:600;line-height:1.3}
+.offer li svg{flex:none;width:22px;height:22px;margin-top:1px}
+
+.stripe{height:12px;background:linear-gradient(90deg,var(--red) 0 33%,#0b0b0b 33% 36%,var(--green) 36% 100%)}
+section.sec{padding-block:56px}
+section.sec h2{font-size:clamp(2.2rem,6vw,3.4rem)}
+section.sec .sub{color:var(--muted);margin-top:10px;max-width:40rem}
+.head{margin-bottom:28px}
+.head .eyebrow{color:var(--red-text);margin-bottom:8px}
+
+/* prices */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.price .n{font-weight:600;font-size:1.08rem}
+.price .n small{display:block;font-weight:500;color:var(--muted);font-size:.88rem}
+.price .p{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--red-text);white-space:nowrap;line-height:1}
+.price .p small{font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--muted);margin-left:4px}
+.price.star{grid-column:1/-1;background:var(--surface);border:2px solid var(--green);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.price.star .p{color:var(--green-text);font-size:2.6rem}
+
+/* route */
+.route{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{position:relative;padding:20px 18px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);counter-increment:s;min-width:0}
+.steps li::before{content:counter(s);position:absolute;top:-16px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 1.2rem var(--display)}
+.steps h3{font-size:1.45rem;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:.95rem}
+.steps .cost{display:inline-block;margin-top:10px;font-weight:700;font-size:.9rem;color:var(--green-text)}
+
+/* planner */
+.planner{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-width:0}
+.row label small{display:block;color:var(--muted);font-weight:500}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:none}
+.row .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.stepper button{width:40px;height:40px;border:0;background:var(--bg);color:var(--ink);font:700 1.3rem var(--body);cursor:pointer}
+.stepper input{width:54px;height:40px;border:0;text-align:center;font:700 1.05rem var(--body);background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.total{background:var(--hero);color:var(--hero-ink);border-radius:12px;padding:22px}
+.total .lbl{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--sun)}
+.total .sum{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.total p{color:var(--hero-muted);font-size:.93rem}
+.total p + p{margin-top:8px}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .92rem var(--body);cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.quiz ul.notes{margin:0 0 18px;padding-left:20px;color:var(--muted);font-size:.95rem}
+.quiz ul.notes li{margin:3px 0}
+.bestLine{margin-top:12px;color:var(--muted);font-size:.9rem;min-height:1.4em}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:.88rem;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:var(--bg);color:var(--ink);padding:5px 12px;border-radius:999px;border:2px solid var(--line)}
+.timer.low{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--red)}
+.track{background:var(--line);border-radius:6px;height:8px;overflow:hidden;margin-bottom:18px}
+.fill{background:linear-gradient(90deg,var(--green),var(--sun));height:100%;width:0;transition:width .3s}
+.cat{display:inline-block;font:700 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--green-text);border:1.5px solid var(--green);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.visual{display:flex;justify-content:center;margin:6px 0 16px}
+.visual svg.sign{width:100%;max-width:170px;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.visual svg.inter{width:100%;max-width:280px;height:auto;border-radius:10px;border:1px solid var(--line)}
+.qtext{font:700 1.2rem/1.35 var(--body);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:13px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:500 1rem/1.35 var(--body);min-height:48px}
+.opt:hover{border-color:var(--green)}
+.opt.correct{background:var(--ok-bg);border-color:var(--green);color:var(--ok-ink);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--red);color:var(--bad-ink);font-weight:700}
+.opt.locked{pointer-events:none}
+.fb{margin-top:14px;padding:12px 14px;background:var(--note-bg);color:var(--note-ink);border-left:5px solid var(--sun);border-radius:6px;font-size:.94rem}
+.nav-row{display:flex;justify-content:flex-end;margin-top:18px}
+.ring{position:relative;width:170px;height:170px;margin:4px auto 16px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:var(--line);stroke-width:12}
+.ring .fg{fill:none;stroke:var(--green);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray 1s}
+.ring .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct{font:800 2.2rem var(--display)}
+.ring .frac{font-size:.9rem;color:var(--muted)}
+#resultScreen{text-align:center}
+#resultMsg{font:800 1.9rem var(--display)}
+#resultSub{color:var(--muted);margin:4px 0 16px}
+.counts{display:flex;justify-content:center;gap:28px;margin-bottom:20px}
+.counts strong{display:block;font:800 1.6rem var(--display)}
+.counts .ok strong{color:var(--green-text)}
+.counts .bad strong{color:var(--red-text)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btnrow .btn{flex:1 1 150px}
+.btn.plain{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+
+/* contact */
+.contact{background:var(--hero);color:var(--hero-ink)}
+.contact .head .eyebrow{color:var(--sun)}
+.contact .sub{color:var(--hero-muted)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.phones{display:grid;gap:10px}
+.phone{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 14px}
+.phone .num{font:800 1.7rem var(--display);letter-spacing:.03em;user-select:all}
+.phone .num small{display:block;font:600 .72rem var(--body);letter-spacing:.1em;color:var(--sun);text-transform:uppercase}
+.phone button{border:2px solid rgba(255,255,255,.4);background:transparent;color:inherit;border-radius:8px;padding:8px 12px;font:600 .88rem var(--body);cursor:pointer;min-height:40px}
+.addr{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px}
+.addr h3{font-size:1.6rem;margin-bottom:8px}
+.addr p{color:var(--hero-muted)}
+.addr p b{color:var(--hero-ink)}
+.foot{background:#0b0b0b;color:#cfd9d2;padding-block:16px;font:700 .95rem var(--display);letter-spacing:.1em;text-transform:uppercase}
+.foot .in{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-between}
+.foot span:nth-child(2){color:#5fd68c}.foot span:nth-child(3){color:#ff6b73}.foot span:nth-child(4){color:#8be0a7}
+
+@media (max-width:820px){
+  .heroGrid,.planner,.cgrid{grid-template-columns:1fr}
+  .prices{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .offer .lp{top:-30px}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .quiz{padding:16px}
+  .phone .num{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="in">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="D.K.S Driving School">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#D3121E" stroke-width="12"/><polygon points="43,24 57,24 70,78 30,78" fill="#1B9E4F"/><line x1="50" y1="30" x2="50" y2="72" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/></svg>
+        <span><b>D.K.S</b><small>Driving School</small></span>
+      </a>
+      <div class="links">
+        <a href="#prices">Prices</a>
+        <a href="#route">Your route</a>
+        <a href="#planner">Cost planner</a>
+        <a href="#practice">Practice test</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="heroGrid" id="top">
+      <div>
+        <p class="eyebrow">Safe driving, safe life</p>
+        <h1>D.K.S <span>Driving School</span></h1>
+        <p class="lede">Practical lessons from <b>$6.00 per 30 minutes</b>. Pay the full course of 30 lessons at once for <b>$180.00</b> and we cover car hire for your first attempt.</p>
+        <div class="cta">
+          <a class="btn" href="#prices">See prices</a>
+          <a class="btn ghost" href="#practice">Try the practice test</a>
+        </div>
+      </div>
+      <aside class="offer" aria-label="Full course offer">
+        <svg class="lp" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="7" fill="#fff" stroke="#D3121E" stroke-width="4"/><text x="32" y="48" font-size="46" font-weight="800" text-anchor="middle" fill="#D3121E" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif">L</text></svg>
+        <p class="tag">Pay full course of</p>
+        <p class="big">$180.00</p>
+        <span class="once">At once</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#13803D"/><path d="M6.5 12.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Car hire for your first attempt</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#13803D"/><path d="M6.5 12.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Provisional lessons at $20.00 until you pass</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<main>
+<section class="sec" id="prices">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Services and prices</p>
+      <h2>What it costs, line by line</h2>
+      <p class="sub">All prices are in US dollars, taken from the school's current price list.</p>
+    </div>
+    <div class="prices">
+      <div class="price star"><span class="n">Full course<small>30 lessons, 30 minutes each</small></span><span class="p">$180.00</span></div>
+      <div class="price"><span class="n">Vid booking (Provisional)</span><span class="p">$20.00</span></div>
+      <div class="price"><span class="n">Practical lessons<small>30 minutes each</small></span><span class="p">$6.00<small>per 30 mins</small></span></div>
+      <div class="price"><span class="n">Car hire</span><span class="p">$50.00</span></div>
+      <div class="price"><span class="n">Vid booking (Practical)</span><span class="p">$25.00</span></div>
+      <div class="price"><span class="n">Processing fee</span><span class="p">$15.00</span></div>
+      <div class="price"><span class="n">Student book</span><span class="p">$15.00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec route" id="route">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Your route to a licence</p>
+      <h2>From student book to test day</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Learn the code</h3><p>Get your student book and work through the practice test on this page until you pass it comfortably.</p><span class="cost">Student book $15.00</span></li>
+      <li><h3>Book provisional</h3><p>The school books your provisional test with Vid, so you can start driving lessons legally.</p><span class="cost">Vid booking $20.00</span></li>
+      <li><h3>Take your lessons</h3><p>Practical lessons run 30 minutes each. The full course is 30 lessons.</p><span class="cost">$6.00 per 30 mins</span></li>
+      <li><h3>Practical test</h3><p>Book your practical test and hire the school car for the day.</p><span class="cost">Vid $25.00 · Car hire $50.00</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="planner">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Cost planner</p>
+      <h2>Work out your own total</h2>
+      <p class="sub">Choose how many lessons you want and tick the extras you need. This is an estimate from the price list. Ask the school what the full course package covers.</p>
+    </div>
+    <div class="planner">
+      <div class="panel">
+        <div class="row">
+          <label for="lessons">Practical lessons<small>$6.00 each, 30 minutes</small></label>
+          <div class="stepper"><button type="button" id="lessMinus" aria-label="Fewer lessons">−</button><input id="lessons" type="number" inputmode="numeric" min="0" max="60" value="30"><button type="button" id="lessPlus" aria-label="More lessons">+</button></div>
+        </div>
+        <div class="row"><label><input type="checkbox" class="extra" id="x1" data-p="20"><span>Vid booking (Provisional)</span></label><span class="amt">$20.00</span></div>
+        <div class="row"><label><input type="checkbox" class="extra" id="x2" data-p="15"><span>Student book</span></label><span class="amt">$15.00</span></div>
+        <div class="row"><label><input type="checkbox" class="extra" id="x3" data-p="15"><span>Processing fee</span></label><span class="amt">$15.00</span></div>
+        <div class="row"><label><input type="checkbox" class="extra" id="x4" data-p="25"><span>Vid booking (Practical)</span></label><span class="amt">$25.00</span></div>
+        <div class="row"><label><input type="checkbox" class="extra" id="x5" data-p="50"><span>Car hire</span></label><span class="amt">$50.00</span></div>
+      </div>
+      <div class="total" aria-live="polite">
+        <p class="lbl">Estimated total</p>
+        <p class="sum" id="sum">$180.00</p>
+        <p id="sumNote">30 lessons × $6.00</p>
+        <p>The full course of 30 lessons is $180.00 when paid at once, and includes car hire for your first attempt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<section class="sec" id="practice">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Highway Code practice</p>
+      <h2>Practice test</h2>
+      <p class="sub">Road signs, right of way and driving rules. You get instant feedback after every answer, and you can review what you missed.</p>
+    </div>
+    <div class="quiz">
+      <div id="startScreen">
+        <div class="chips" id="modes" role="group" aria-label="Choose a test"></div>
+        <ul class="notes">
+          <li>Each question has 3 answer choices.</li>
+          <li>Questions and answers are shuffled every time.</li>
+          <li>The timer gives you 15 seconds per question.</li>
+          <li>70% or more is a pass.</li>
+        </ul>
+        <button class="btn" id="startBtn" type="button">Start test</button>
+        <p class="bestLine" id="bestLine"></p>
+      </div>
+
+      <div id="quizScreen" hidden>
+        <div class="top-bar"><span id="qCounter">Question 1</span><span class="timer" id="timer" aria-label="Time left">25:00</span><span id="qScore">Score: 0</span></div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <span class="cat" id="qCat">Road sign</span>
+        <div class="visual" id="qVisual"></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb" id="qFb" aria-live="polite" hidden></div>
+        <div class="nav-row"><button class="btn" id="nextBtn" type="button" disabled>Next</button></div>
+      </div>
+
+      <div id="resultScreen" hidden>
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"></circle><circle class="fg" id="arc" cx="60" cy="60" r="52" stroke-dasharray="0 327"></circle></svg>
+          <div class="lab"><div class="pct" id="pct">0%</div><div class="frac" id="frac">0/0</div></div>
+        </div>
+        <p id="resultMsg"></p>
+        <p id="resultSub"></p>
+        <div class="counts"><div class="ok"><strong id="okN">0</strong>Correct</div><div class="bad"><strong id="badN">0</strong>Incorrect</div></div>
+        <div class="btnrow">
+          <button class="btn plain" id="reviewBtn" type="button">Review missed</button>
+          <button class="btn" id="retakeBtn" type="button">Retake test</button>
+          <button class="btn plain" id="menuBtn" type="button">Change test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Call or WhatsApp</p>
+      <h2>Book your first lesson</h2>
+      <p class="sub">Call, or message on WhatsApp, and we will help you start.</p>
+    </div>
+    <div class="cgrid">
+      <div>
+        <div class="phones">
+          <div class="phone"><span class="num"><small>Ecocash</small><span id="n1">0772 976 616</span></span><button type="button" data-copy="n1">Copy</button></div>
+          <div class="phone"><span class="num"><span id="n2">0716 557 581</span></span><button type="button" data-copy="n2">Copy</button></div>
+          <div class="phone"><span class="num"><span id="n3">0718 486 894</span></span><button type="button" data-copy="n3">Copy</button></div>
+        </div>
+        <div class="cta"><a class="btn green" href="https://wa.me/263772976616" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+      </div>
+      <div class="addr">
+        <h3>Find us</h3>
+        <p><b>9th Avenue &amp; Herbert Chitepo</b><br>Esats Centre (Upstairs, Room 7)<br>Opposite Astra Building<br>Above Satenga Restaurant</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="in"><span>Safe driving, safe life</span><span>Learn</span><span>Practice</span><span>Drive safe</span><span>Belt up, stay safe</span></div></footer>
+
+<script id="bank">
+/* ============ SIGN DRAWING HELPERS ============ */
+var RED="#D3121E",YEL="#FFD21F",BLU="#0B5FB5",GRN="#1B7A3D",K="#111";
+var FONT='font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="800"';
+function svg(inner){return '<svg viewBox="0 0 200 200" class="sign" role="img" aria-hidden="true">'+inner+'</svg>';}
+function tri(inner){return svg('<polygon points="100,14 187,176 13,176" fill="'+YEL+'" stroke="'+RED+'" stroke-width="12" stroke-linejoin="round"/>'+inner);}
+function ring(inner){return svg('<circle cx="100" cy="100" r="86" fill="#fff" stroke="'+RED+'" stroke-width="13"/>'+inner);}
+var SLASH='<line x1="40" y1="160" x2="160" y2="40" stroke="'+RED+'" stroke-width="12" stroke-linecap="round"/>';
+function txt(t,x,y,s,fill){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" fill="'+(fill||K)+'" '+FONT+'>'+t+'</text>';}
+function car(x,y,c){return '<g transform="translate('+x+' '+y+')"><path d="M0 26 V14 Q0 8 6 8 H12 L18 0 H34 L40 8 H46 Q52 8 52 14 V26 Z" fill="'+c+'"/><circle cx="14" cy="28" r="6" fill="#222"/><circle cx="38" cy="28" r="6" fill="#222"/></g>';}
+var BLK='stroke="'+K+'" stroke-width="10" stroke-linecap="round" fill="none"';
+
+/* pictogram parts, drawn in a 200 box and centred near (100,115) */
+function ln(x1,y1,x2,y2,w,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||K)+'" stroke-width="'+(w||7)+'" stroke-linecap="round"/>';}
+function hd(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(c||K)+'"/>';}
+function wheel(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+K+'" stroke-width="5"/>';}
+function man(x,y,k){k=k||1;return hd(x,y,8*k)+ln(x,y+10*k,x,y+42*k,7*k)+ln(x,y+42*k,x-11*k,y+70*k,7*k)+ln(x,y+42*k,x+11*k,y+70*k,7*k)+ln(x,y+20*k,x-14*k,y+36*k,6*k)+ln(x,y+20*k,x+14*k,y+36*k,6*k);}
+function fit(g,cx,cy,s){return '<g transform="translate(100 100) scale('+s+') translate('+(-cx)+' '+(-cy)+')">'+g+'</g>';}
+var CYC=wheel(70,142,17)+wheel(130,142,17)+ln(70,142,98,142,5)+ln(70,142,92,112,5)+ln(92,112,98,142,5)+ln(92,112,122,110,5)+ln(98,142,122,110,5)+ln(122,110,130,142,5)+hd(108,76,8)+ln(92,108,104,88,8)+ln(104,88,122,108,6)+ln(92,108,102,126,7)+ln(102,126,98,142,7);
+var PED=man(100,80,1);
+var KIDS=man(78,92,.9)+man(124,104,.7)+ln(88,118,116,126,5);
+var COW='<rect x="60" y="104" width="66" height="30" rx="9" fill="'+K+'"/><rect x="118" y="94" width="26" height="22" rx="7" fill="'+K+'"/>'+ln(124,96,120,84,4)+ln(140,96,146,84,4)+ln(68,132,68,158,7)+ln(84,132,84,158,7)+ln(104,132,104,158,7)+ln(120,132,120,158,7)+ln(62,108,50,130,4);
+var DEER='<ellipse cx="94" cy="126" rx="30" ry="14" fill="'+K+'"/><polygon points="114,118 126,96 136,100 128,126" fill="'+K+'"/><ellipse cx="141" cy="94" rx="11" ry="6" fill="'+K+'" transform="rotate(-15 141 94)"/>'+ln(137,88,135,66,4)+ln(135,66,126,60,4)+ln(135,74,144,66,4)+ln(146,88,152,68,4)+ln(152,68,160,64,4)+ln(74,136,72,160,6)+ln(84,138,84,160,6)+ln(104,138,104,160,6)+ln(116,136,120,160,6)+ln(66,120,58,112,5);
+var HORSE='<ellipse cx="98" cy="128" rx="32" ry="14" fill="'+K+'"/><polygon points="120,118 132,96 150,104 140,120" fill="'+K+'"/><polygon points="130,98 150,104 154,112 144,114" fill="'+K+'"/>'+ln(72,138,70,162,6)+ln(86,140,86,162,6)+ln(110,140,112,162,6)+ln(124,138,130,162,6)+ln(66,124,54,140,5)+hd(94,84,7)+ln(94,92,94,114,7)+ln(94,102,112,110,5);
+var LIGHTS='<rect x="78" y="58" width="44" height="100" rx="9" fill="'+K+'"/><circle cx="100" cy="82" r="11" fill="#E8242F"/><circle cx="100" cy="108" r="11" fill="#FFB300"/><circle cx="100" cy="134" r="11" fill="#1FB05A"/>';
+var WORKS='<polygon points="50,158 80,128 110,158" fill="'+K+'"/>'+hd(128,92,8)+ln(128,102,122,128,7)+ln(122,128,114,154,7)+ln(122,128,136,154,7)+ln(126,110,106,128,5)+ln(104,122,114,158,4);
+var BIKE=wheel(66,142,18)+wheel(134,142,18)+ln(70,132,112,126,11)+ln(112,126,134,142,6)+ln(112,126,120,106,6)+ln(120,106,134,106,6)+ln(66,142,80,130,6)+ln(76,120,100,118,9);
+var HITCH=hd(84,78,8)+ln(84,88,84,120,7)+ln(84,120,74,148,7)+ln(84,120,96,148,7)+ln(84,98,72,114,6)+ln(84,98,122,84,6)+ln(122,84,128,68,6);
+var WHEELCHAIR=hd(86,60,9,"#fff")+ln(86,74,86,110,8,"#fff")+ln(86,110,118,110,8,"#fff")+ln(118,110,130,140,8,"#fff")+ln(86,88,108,88,7,"#fff")+'<path d="M72 104 A28 28 0 1 0 112 140" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>';
+var ROUNDABOUT='<circle cx="100" cy="116" r="26" fill="none" stroke="'+K+'" stroke-width="9" stroke-dasharray="44 10.3"/>'+[0,120,240].map(function(a){return '<g transform="rotate('+a+' 100 116)"><polygon points="86,142 100,133 100,151" fill="'+K+'"/></g>';}).join("");
+function arrow(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><line x1="0" y1="12" x2="0" y2="-8" stroke="#fff" stroke-width="6" stroke-linecap="round"/><polygon points="-10,-6 10,-6 0,-20" fill="#fff"/></g>';}
+
+var SG={
+  stop:svg('<polygon points="66,12 134,12 188,66 188,134 134,188 66,188 12,134 12,66" fill="'+RED+'" stroke="#fff" stroke-width="7"/>'+txt("STOP",100,122,52,"#fff")),
+  giveWay:svg('<polygon points="16,26 184,26 100,178" fill="#fff" stroke="'+RED+'" stroke-width="14" stroke-linejoin="round"/>'),
+  noEntry:svg('<circle cx="100" cy="100" r="88" fill="'+RED+'"/><rect x="38" y="84" width="124" height="32" rx="3" fill="#fff"/>'),
+  speed60:ring(txt("60",100,126,76)),
+  weight:ring(txt("5t",100,128,80)),
+  endRestr:svg('<circle cx="100" cy="100" r="86" fill="#fff" stroke="#333" stroke-width="6"/><g stroke="#666" stroke-width="8" stroke-linecap="round"><line x1="55" y1="150" x2="150" y2="55"/><line x1="40" y1="125" x2="125" y2="40"/><line x1="70" y1="165" x2="165" y2="70"/></g>'),
+  noUturn:ring('<path d="M70 150 V92 a30 30 0 0 1 60 0 V118" stroke="'+K+'" stroke-width="14" fill="none"/><polygon points="108,114 152,114 130,146" fill="'+K+'"/>'+SLASH),
+  noParking:ring(txt("P",100,132,96)+SLASH),
+  noOvertake:ring(car(40,88,RED)+car(108,88,K)),
+  noBike:ring(fit(CYC,100,112,.8)+SLASH),
+  noPedCycle:ring(fit(man(64,86,.8)+'<g transform="translate(134 126) scale(.55) translate(-100 -112)">'+CYC+'</g>',106,114,.9)+SLASH),
+  noMoto:ring(fit(BIKE,100,126,.78)+SLASH),
+  noHitch:ring(fit(HITCH,100,112,.85)+SLASH),
+  keepLeft:svg('<circle cx="100" cy="100" r="88" fill="'+BLU+'"/><g transform="rotate(-135 100 100)" fill="#fff"><rect x="91" y="78" width="18" height="70"/><polygon points="66,86 100,40 134,86"/></g>'),
+  parking:svg('<rect x="14" y="14" width="172" height="172" rx="14" fill="'+BLU+'"/>'+txt("P",100,148,130,"#fff")),
+  disabled:svg('<circle cx="100" cy="100" r="88" fill="'+BLU+'"/>'+fit(WHEELCHAIR,100,100,1)),
+  busLane:svg('<rect x="10" y="40" width="180" height="120" rx="10" fill="'+BLU+'"/>'+txt("BUS",100,122,70,"#fff")),
+  busStop:svg('<rect x="10" y="30" width="180" height="140" rx="10" fill="'+BLU+'"/>'+txt("BUS",100,98,56,"#fff")+txt("STOP",100,148,56,"#fff")),
+  freeway:svg('<rect x="10" y="30" width="180" height="140" rx="10" fill="'+BLU+'"/><g fill="#fff"><polygon points="56,156 82,156 90,48 70,48"/><polygon points="118,156 144,156 130,48 110,48"/></g>'),
+  direction:svg('<rect x="10" y="30" width="180" height="140" rx="6" fill="'+GRN+'"/>'+arrow(36,68,0)+arrow(36,106,45)+arrow(36,144,-45)+'<g text-anchor="start" fill="#fff" '+FONT+' font-size="24"><text x="60" y="80">Chirundu</text><text x="60" y="118">Mutare</text><text x="60" y="156">Bulawayo</text></g>')
+};
+var W={
+  steep:tri('<line x1="60" y1="112" x2="142" y2="150" '+BLK+'/>'+txt("10%",100,96,32)),
+  height:tri('<line x1="100" y1="64" x2="100" y2="108" stroke="'+K+'" stroke-width="7"/><polygon points="100,52 90,68 110,68" fill="'+K+'"/><polygon points="100,120 90,104 110,104" fill="'+K+'"/>'+txt("2.7m",100,156,34)),
+  width:tri('<line x1="66" y1="108" x2="134" y2="108" stroke="'+K+'" stroke-width="7"/><polygon points="52,108 68,98 68,118" fill="'+K+'"/><polygon points="148,108 132,98 132,118" fill="'+K+'"/>'+txt("2.4m",100,156,34)),
+  children:tri(fit(KIDS,100,118,.82).replace('translate(100 100)','translate(100 118)')),
+  cattle:tri(fit(COW,97,120,.78).replace('translate(100 100)','translate(100 118)')),
+  wild:tri(fit(DEER,104,112,.72).replace('translate(100 100)','translate(100 112)')),
+  cyclist:tri(fit(CYC,100,112,.72).replace('translate(100 100)','translate(100 118)')),
+  horse:tri(fit(HORSE,102,112,.7).replace('translate(100 100)','translate(100 114)')),
+  pedestrian:tri(fit(PED,100,115,.95).replace('translate(100 100)','translate(100 118)')),
+  roundabout:tri(ROUNDABOUT),
+  roadworks:tri(fit(WORKS,95,122,.8).replace('translate(100 100)','translate(100 118)')),
+  lights:tri(fit(LIGHTS,100,108,.82).replace('translate(100 100)','translate(100 116)')),
+  rail:tri('<line x1="68" y1="94" x2="132" y2="160" '+BLK+'/><line x1="132" y1="94" x2="68" y2="160" '+BLK+'/>'),
+  hump:tri('<path d="M48 146 Q100 76 152 146" '+BLK+'/>'),
+  dip:tri('<path d="M48 106 Q100 176 152 106" '+BLK+'/>'),
+  narrow:tri('<path d="M62 160 L88 72 M138 160 L112 72" '+BLK+'/>'),
+  narrowBridge:tri('<path d="M58 150 V124 Q100 84 142 124 V150" '+BLK+' stroke-width="9"/><line x1="48" y1="150" x2="152" y2="150" stroke="'+K+'" stroke-width="7" stroke-linecap="round"/>'),
+  slippery:tri(car(74,92,K)+'<path d="M70 134 q10 -10 20 0 t20 0 t20 0 M70 152 q10 -10 20 0 t20 0 t20 0" '+BLK+' stroke-width="6"/>'),
+  general:tri(txt("!",100,152,110)),
+  loose:tri('<g fill="'+K+'"><circle cx="76" cy="140" r="8"/><circle cx="104" cy="150" r="8"/><circle cx="128" cy="134" r="8"/><circle cx="90" cy="116" r="7"/><circle cx="116" cy="110" r="7"/><circle cx="100" cy="88" r="6"/></g>'),
+  stopAhead:tri('<polygon points="87,78 113,78 132,97 132,123 113,142 87,142 68,123 68,97" fill="'+RED+'" stroke="#fff" stroke-width="3"/>')
+};
+
+/* ============ INTERSECTION DIAGRAMS (traffic keeps left) ============ */
+var CARCOL={A:"#0B5FB5",B:"#E07B00",C:"#7A3FB5"};
+function carBox(c){
+  var col=CARCOL[c.label]||"#0B5FB5";
+  var ic="";
+  if(c.sign==="stop"){ic='<g transform="translate('+c.tx+','+c.ty+')"><polygon points="-9,-4 -9,4 -4,9 4,9 9,4 9,-4 4,-9 -4,-9" fill="#D3121E" stroke="#fff" stroke-width="1.5"/><text x="0" y="2.6" font-size="5.5" fill="#fff" text-anchor="middle" font-weight="800">STOP</text></g>';}
+  else if(c.sign==="give"){ic='<polygon points="'+(c.tx-9)+','+(c.ty-7)+' '+(c.tx+9)+','+(c.ty-7)+' '+c.tx+','+(c.ty+9)+'" fill="#fff" stroke="#D3121E" stroke-width="2.5"/>';}
+  return '<g transform="translate('+c.x+' '+c.y+') rotate('+c.rot+')"><rect x="-20" y="-12" width="40" height="24" rx="5" fill="'+col+'" stroke="#1c2733" stroke-width="2"/><rect x="7" y="-12" width="9" height="24" fill="#dfe9f2" opacity="0.75"/><text x="-3" y="6" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate('+(-c.rot)+' -3 0)">'+c.label+'</text></g>'+ic;
+}
+function roadBG(kind){
+  var base='<rect width="300" height="300" fill="#e9eee9"/>';
+  if(kind==="cross")return base+'<rect x="0" y="118" width="300" height="64" fill="#566070"/><rect x="118" y="0" width="64" height="300" fill="#566070"/><g stroke="#fff" stroke-width="3" stroke-dasharray="9,7"><line x1="150" y1="0" x2="150" y2="118"/><line x1="150" y1="182" x2="150" y2="300"/><line x1="0" y1="150" x2="118" y2="150"/><line x1="182" y1="150" x2="300" y2="150"/></g>';
+  if(kind==="T")return base+'<rect x="0" y="118" width="300" height="64" fill="#566070"/><rect x="118" y="118" width="64" height="182" fill="#566070"/><g stroke="#fff" stroke-width="3" stroke-dasharray="9,7"><line x1="0" y1="150" x2="300" y2="150"/><line x1="150" y1="182" x2="150" y2="300"/></g>';
+  return base+'<rect x="0" y="118" width="300" height="64" fill="#566070"/><rect x="118" y="0" width="64" height="300" fill="#566070"/><circle cx="150" cy="150" r="58" fill="#566070"/><circle cx="150" cy="150" r="36" fill="#6ebf6e"/>';
+}
+function inter(kind,cars,extra){return '<svg viewBox="0 0 300 300" class="inter" role="img" aria-hidden="true">'+roadBG(kind)+(extra||"")+cars.map(carBox).join("")+'</svg>';}
+var AP={
+  N:{x:166,y:52,rot:90,tx:196,ty:52},
+  S:{x:134,y:248,rot:270,tx:104,ty:248},
+  W:{x:52,y:134,rot:0,tx:52,ty:104},
+  E:{x:248,y:166,rot:180,tx:248,ty:196}
+};
+function mk(pos,label,extra){var o={};for(var k in AP[pos])o[k]=AP[pos][k];o.label=label;if(extra)for(var j in extra)o[j]=extra[j];return o;}
+function circ(label,x,y,rot){return {x:x,y:y,rot:rot,label:label,tx:0,ty:0};}
+var TURN='<path d="M166 68 V118 Q166 166 118 166 H82" fill="none" stroke="#FFD21F" stroke-width="5" stroke-dasharray="8 6"/><polygon points="82,157 64,166 82,175" fill="#FFD21F"/>';
+
+/* ============ QUESTION BANK ============ */
+var QUESTIONS=[];
+function Q(cat,img,q,correct,wrongs,explain){QUESTIONS.push({cat:cat,img:img,q:q,options:[correct].concat(wrongs),answer:0,explain:explain||""});}
+function S(img,q,c,w,e){Q("Road sign",img,q,c,w,e);}
+function R(q,c,w,e){Q("Driving rules",null,q,c,w,e);}
+function X(img,q,c,w,e){Q("Right of way",img,q,c,w,e);}
+
+/* ---- Road signs (44) ---- */
+S(SG.endRestr,"This sign indicates:","The end of a previous restriction",["A speed restriction begins","Hospital ahead"],"A circle crossed by grey diagonal bars cancels the restrictions that applied before it.");
+S(W.steep,"When approaching this steep descent sign, I should:","Engage a lower gear",["Disengage gears and coast","Apply the hand brake only"],"A lower gear gives engine braking and control on a steep descent. Coasting out of gear removes that control.");
+S(SG.noUturn,"This sign indicates that I am:","Prohibited from making a U-turn",["Permitted to make a U-turn","Prohibited from turning right"]);
+S(W.height,"This sign warns of a:","Height restriction",["Width restriction","Length restriction"]);
+S(W.width,"This sign warns of a:","Width restriction",["Height restriction","Length restriction"]);
+S(SG.stop,"At this STOP sign I must:","Stop, and only proceed when the road is clear in both directions",["Stop, and only proceed when the road is clear on the right","Slow down and proceed if the road looks clear"],"A stop sign always means a full stop, even when no other traffic is visible.");
+S(SG.noParking,"This sign indicates that I:","May not park my vehicle here",["May park my vehicle here","Should expect a lay-by ahead"]);
+S(W.children,"This sign warns of:","Children on or near the road ahead",["Pedestrians crossing at a robot","A bus stop only"]);
+S(W.cattle,"This sign warns of:","Farm or domestic animals on the road",["Wild animals on the road","A cattle sale ahead"]);
+S(W.wild,"This sign warns of:","Wild animals crossing the road",["Farm animals crossing the road","A game park entrance"]);
+S(SG.noBike,"This sign indicates that:","Cyclists may not proceed beyond this sign",["Cyclists and pedestrians are both prohibited","Cyclists have right of way"]);
+S(SG.noPedCycle,"This sign indicates that:","Both cyclists and pedestrians are prohibited beyond this sign",["Only cyclists are prohibited","Pedestrians must push their bicycles"]);
+S(W.cyclist,"This sign warns of:","Cyclists on or crossing the road ahead",["Cyclists who must give way","A bicycle shop ahead"]);
+S(W.rail,"This sign warns of a:","Railway level crossing ahead",["Cross road ahead","Railway station ahead"]);
+S(W.lights,"This sign warns of:","Traffic lights ahead",["Traffic lights that are out of order","A railway level crossing ahead"]);
+S(W.hump,"This sign warns of a:","Hump in the road ahead",["Dip in the road ahead","Mountain pass ahead"]);
+S(W.dip,"This sign warns of a:","Dip in the road ahead",["Hump in the road ahead","Mountain pass ahead"]);
+S(W.narrowBridge,"This sign warns of a:","Narrow bridge ahead",["Cattle grid ahead","Side road ahead"]);
+S(W.roadworks,"This sign warns of:","Road works ahead",["Children on the road ahead","A pedestrian crossing ahead"]);
+S(W.slippery,"On seeing this slippery road sign I should:","Reduce speed",["Increase speed if the road is clear","Park until the road is dry"]);
+S(SG.weight,"This sign regulates:","A weight restriction",["A speed restriction","A time restriction"]);
+S(SG.disabled,"This sign indicates:","Parking reserved for vehicles of disabled persons",["A lane reserved for disabled persons","A seat reserved for disabled persons"]);
+S(SG.busLane,"This sign indicates:","A lane reserved for buses",["Buses must keep right","Buses may reverse here"]);
+S(SG.noHitch,"This sign indicates that:","Hitch-hiking is prohibited",["Hitch-hiking is allowed","Stopping is prohibited"]);
+S(W.narrow,"This sign warns that:","The road narrows ahead",["The road widens ahead","The road ends ahead"]);
+S(W.general,"This general warning sign warns of:","A hazard ahead of a kind not shown by another sign",["A police road block","The end of the road"]);
+S(SG.busStop,"This sign indicates a:","Bus stop",["Taxi rank","Lane reserved for buses"]);
+S(SG.noOvertake,"This sign indicates that:","Overtaking is prohibited",["Overtaking is allowed","Only trucks may overtake"]);
+S(W.horse,"This sign warns of:","Horses or riders on the road",["A race course ahead","A farm ahead"]);
+S(SG.noMoto,"This sign indicates that:","Motorcycles are prohibited",["Motorcycles have right of way","Motorcyclists must give way"]);
+S(W.loose,"This sign warns of:","Loose stones on the road ahead",["Water on the road ahead","A gravel pit ahead"]);
+S(SG.freeway,"This blue sign indicates that:","A freeway with a dual carriageway begins",["A bridge is ahead","The road narrows ahead"]);
+S(SG.noEntry,"This sign means:","No entry for vehicles",["One way street","Stop and give way"]);
+S(SG.speed60,"Regulatory signs, which tell you what you must or must not do, are usually:","Circular",["Triangular","Rectangular"],"Regulatory signs are circular, warning signs are triangular and information signs are rectangular.");
+S(W.general,"Warning signs are usually:","Triangular",["Circular","Rectangular"],"Regulatory signs are circular, warning signs are triangular and information signs are rectangular.");
+S(SG.direction,"Information signs, such as direction signs, are usually:","Rectangular",["Circular","Triangular"],"Regulatory signs are circular, warning signs are triangular and information signs are rectangular.");
+S(SG.direction,"Into which group of road signs does this sign fall?","A direction sign",["A regulatory sign","A warning sign"]);
+S(SG.giveWay,"At this sign I must:","Slow down and give way to traffic on the road I am entering or crossing",["Stop every time before proceeding","Speed up to cross first"],"You need not stop if the way is clear, but you must give way when there is traffic.");
+S(W.stopAhead,"This sign warns that:","A stop or give way sign is ahead",["A railway crossing is ahead","A cross road is ahead"]);
+S(SG.speed60,"This sign means:","The maximum speed is 60 km/h",["The minimum speed is 60 km/h","Parking is limited to 60 minutes"]);
+S(SG.keepLeft,"This blue sign instructs me to:","Keep left",["Turn left only","Overtake on the left"]);
+S(W.pedestrian,"This sign warns of:","A pedestrian crossing ahead",["A school ahead","A hospital ahead"]);
+S(W.roundabout,"This sign warns of:","A roundabout ahead",["A railway crossing ahead","A U-turn ahead"]);
+S(SG.parking,"This blue sign shows:","A parking area",["A petrol station","A police station"]);
+
+/* ---- Driving rules (39) ---- */
+R("A heavy vehicle may tow not more than:","Two trailers",["One trailer","Three trailers"]);
+R("When carrying a passenger on my motorcycle, I must have:","A pillion seat and footrests firmly fixed",["Headlamps fitted","A full petrol tank"]);
+R("If I am involved in a serious accident, I must report it to the police:","As soon as possible, or within 24 hours",["Within 48 hours","Within seven days"]);
+R("I may not park closer to a corner than:","7.5 metres",["15 metres","9.5 metres"]);
+R("At an intersection where the robot is flashing amber, I must:","Give way to traffic approaching from my right",["Give way to traffic approaching from my left","Wait until the road ahead is clear"],"A flashing amber robot is treated like an uncontrolled intersection.");
+R("The correct robot (traffic light) sequence, starting at red, is:","Red, green, amber",["Red, amber, green","Green, red, amber"],"The lights change from red to green, then amber, then back to red.");
+R("A continuous white line in the centre of the road:","May not be crossed",["May be crossed in rural areas","May be crossed if there is no oncoming traffic"]);
+R("When you meet a vehicle displaying L plates you should:","Exercise extra caution",["Flash your headlights","Hoot if it blocks your path"]);
+R("When facing a red robot with an illuminated green arrow pointing straight ahead, I may:","Proceed straight ahead only",["Not proceed","Turn right if I wish"]);
+R("A double line made of a continuous line and a broken line may be crossed:","From the side of the broken line, when it is safe",["From either side","Only on busy highways"]);
+R("To drive a heavy vehicle you must be at least:","18 years old",["17 years old","19 years old"]);
+R("Before driving a vehicle on a public road it must have:","A registration book, insurance and a vehicle licence",["A learner's licence only","A repair card only"]);
+R("When approaching a pedestrian crossing you should:","Slow down and be ready to stop",["Accelerate to clear it","Sound the horn"]);
+R("A heavy vehicle towing independent trailers must have:","Safety chains fitted to the trailers",["As many spare wheels as possible","More pulling power"]);
+R("When you see a slow vehicle ahead going the same way, you should:","Slow down and stay behind until it is safe to overtake",["Overtake immediately","Sound the horn continuously"]);
+R("When turning left at a robot controlled intersection I must:","Give way to pedestrians crossing",["Give way to traffic from the right only","Sound the horn"]);
+R("When an oncoming vehicle has its headlights on bright, you should:","Slow down and look towards the left edge of the road",["Switch on your spotlights","Flash back with bright lights"]);
+R("The reaction distance at 60 km/h is about:","8.3 metres",["5.6 metres","12.4 metres"]);
+R("The minimum age at which a person may learn to drive is:","16 years",["Any age","18 years"]);
+R("At a give way sign:","I may proceed with caution without stopping if no other traffic is approaching",["I must stop every time","I give way to traffic from the right only"]);
+R("A broken yellow line along the left edge of the road may be:","Straddled to allow faster vehicles to overtake",["Used as an extra parking lane","Never be driven on"]);
+R("Breakdown triangles must be placed:","30 to 50 metres from the broken down vehicle",["5 to 10 metres from the vehicle","100 metres from the vehicle"]);
+R("Vehicle reflectors must be:","White at the front and red at the back",["Red at the front and white at the back","Amber at the front and red at the back"]);
+R("The general speed limit in a built up area is:","60 km/h",["40 km/h","80 km/h"],"This applies unless a sign shows a different limit.");
+R("The general speed limit on an open road for light vehicles is:","120 km/h",["100 km/h","140 km/h"],"This applies unless a sign shows a different limit.");
+R("In Zimbabwe vehicles must drive on the:","Left side of the road",["Right side of the road","Side with the least traffic"]);
+R("Seat belts must be worn by:","The driver and passengers in seats fitted with belts",["The driver only","Passengers on long trips only"]);
+R("Using a hand held cellphone while driving is:","Prohibited",["Allowed on quiet roads","Allowed when stopped at a robot"]);
+R("A safe following distance in good conditions is at least:","Two seconds",["One second","Half a second"]);
+R("On a wet road your stopping distance is:","Longer than on a dry road",["The same as on a dry road","Shorter than on a dry road"]);
+R("You should not overtake:","On a bend or near the crest of a hill where you cannot see ahead",["On a long straight road with a clear view","When the vehicle ahead is slow"]);
+R("When parking on a slope you should:","Apply the handbrake and leave the vehicle in gear",["Leave the vehicle in neutral","Leave the engine running"]);
+R("When an ambulance with its siren on approaches from behind, you should:","Move to the left and give way when it is safe",["Speed up to stay ahead","Stop in the middle of the road"]);
+R("Alcohol affects driving because it:","Slows reactions and weakens judgement",["Makes you more alert","Improves night vision"]);
+R("When visibility is poor, for example at night or in heavy rain, you must drive with:","Your headlights on",["Only your parking lights","Your hazard lights only"]);
+R("You should signal your intention:","In good time before you turn or change lane",["As you start turning","Only when other traffic is close"]);
+R("Near a school you should:","Slow down and watch for children",["Sound your horn to warn children","Keep your normal speed"]);
+R("If you feel sleepy while driving you should:","Stop in a safe place and rest",["Open the window and continue","Drive faster to arrive sooner"]);
+R("Before reversing you must:","Make sure the way behind is clear",["Sound the horn and reverse quickly","Check your mirrors only"]);
+
+/* ---- Right of way (17) ---- */
+var RULE_RIGHT="At an uncontrolled intersection you give way to traffic approaching from your right.";
+X(inter("cross",[mk("W","A"),mk("S","B")]),"No signs control this crossroad. Car B is on Car A's right. Which car goes first?","Car B",["Car A","Both at the same time"],RULE_RIGHT);
+X(inter("cross",[mk("N","A"),mk("W","B")]),"No signs control this crossroad. Car A comes from the north and Car B from the west. Which car must give way?","Car A",["Car B","Neither car"],"Car B is on Car A's right, so Car A gives way.");
+X(inter("roundabout",[mk("W","A"),circ("C",117,183,225)]),"Car C is already circulating. Car A is about to enter. Which car has right of way?","Car C",["Car A","Whichever is faster"],"Give way to traffic already on the roundabout.");
+X(inter("cross",[mk("S","A",{sign:"stop"}),mk("W","B")]),"Car A faces a stop sign. Car B has no sign. Which car must wait?","Car A",["Car B","Both wait equally"],"A car facing a stop or give way sign is the last to leave the intersection.");
+X(inter("cross",[mk("N","A"),mk("S","B")]),"Cars A and B travel straight on in opposite directions. Neither turns. Can both go at the same time?","Yes, their paths do not cross",["No, Car A must wait for Car B","No, Car B must wait for Car A"],"Traffic on the same road going straight does not cross paths, so it can move together.");
+X(inter("cross",[mk("E","A"),mk("N","B",{sign:"give"})]),"Car B faces a give way sign. Which car goes first?","Car A",["Car B","Both together"]);
+X(inter("cross",[mk("S","A"),mk("E","B"),mk("N","C")]),"Three cars arrive together at an uncontrolled crossroad. In what order do they go?","C, then B, then A",["A, then B, then C","B, then C, then A"],"Car C has nothing on its right so it goes first. Car B has C on its right and Car A has B on its right.");
+X(inter("T",[mk("W","A"),mk("S","B")]),"At this T-junction Car A is on the through road and Car B is on the road that ends. Who goes first?","Car A",["Car B","Whoever arrives first"],"Traffic on the road that ends gives way to traffic on the through road.");
+X(inter("cross",[mk("S","A"),mk("E","B")]),"No signs control this crossroad. Car B is approaching from Car A's right. Which car must stop?","Car A",["Car B","Neither car"],RULE_RIGHT);
+X(inter("roundabout",[mk("N","A"),mk("W","B"),circ("C",117,183,225)]),"Car C is already circulating. Cars A and B both want to enter. Who must wait for Car C?","Both Car A and Car B",["Only Car A","Only Car B"],"Everyone entering gives way to traffic already on the roundabout.");
+X(inter("cross",[mk("N","A",{sign:"stop"}),mk("S","B",{sign:"stop"}),mk("W","C",{sign:"stop"})]),"All three cars face stop signs. Car A stopped first, then B, then C. Who goes first?","Car A",["Car B","Car C"],"The first car to stop is the first car to leave.");
+X(inter("cross",[mk("S","A"),mk("N","B")],TURN),"Car A drives straight through. Car B wants to turn right across Car A's path. Which car must give way?","Car B",["Car A","They take turns"],"A driver turning right gives way to oncoming traffic.");
+X(inter("cross",[mk("E","A"),mk("S","B",{sign:"stop"})]),"Car B faces a stop sign. Which car must wait for the other?","Car B",["Car A","Neither car"]);
+X(inter("cross",[mk("N","A"),mk("E","B")]),"Car B approaches from Car A's left, not from its right. Which car goes first?","Car A",["Car B","It cannot be decided"],"Car B has Car A on its right, so Car B gives way.");
+X(inter("cross",[mk("W","A",{sign:"stop"}),mk("N","B"),mk("S","C")]),"Car A faces a stop sign. Cars B and C go straight on the other road. In what order do they clear the intersection?","B and C together, then A",["A first, then B and C","A and C together, then B"]);
+X(inter("roundabout",[mk("S","A"),circ("B",183,117,45),circ("C",117,183,225)]),"Cars B and C are on the roundabout. Car A is entering. Which statement is correct?","Car A must give way to both circulating cars",["Car A goes first because it arrived first","Only the faster car has priority"]);
+X(inter("T",[mk("S","A"),mk("E","B")]),"At this T-junction Car A is on the road that ends. Car B is on the through road. Who must give way?","Car A",["Car B","Both give way"],"Traffic on the road that ends gives way to traffic on the through road.");
+</script>
+
+<script id="engine">
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var SEC=15, PASS=0.7;
+  var MODES=[
+    {id:"full",label:"Full test"},
+    {id:"quick",label:"Quick 20",n:20},
+    {id:"Road sign",label:"Road signs"},
+    {id:"Driving rules",label:"Driving rules"},
+    {id:"Right of way",label:"Right of way"}
+  ];
+  var mode="full",quiz=[],cur=0,score=0,missed=[],left=0,timer=null,answered=false,reviewing=false;
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function prep(q){var o={};for(var k in q)o[k]=q[k];o.opts=shuffle(q.options.map(function(t,i){return {text:t,correct:i===q.answer};}));return o;}
+  function pool(m){
+    if(m==="full")return QUESTIONS.slice();
+    if(m==="quick")return shuffle(QUESTIONS).slice(0,20);
+    return QUESTIONS.filter(function(q){return q.cat===m;});
+  }
+  function size(m){if(m==="full")return QUESTIONS.length;if(m==="quick")return Math.min(20,QUESTIONS.length);return QUESTIONS.filter(function(q){return q.cat===m;}).length;}
+  function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+  function show(id){["startScreen","quizScreen","resultScreen"].forEach(function(s){$(s).hidden=(s!==id);});}
+
+  function renderModes(){
+    var box=$("modes");box.innerHTML="";
+    MODES.forEach(function(m){
+      var n=size(m.id),b=document.createElement("button");
+      b.type="button";b.className="chip";b.setAttribute("aria-pressed",String(m.id===mode));
+      b.textContent=m.label+" ("+n+")";
+      b.onclick=function(){mode=m.id;renderModes();};
+      box.appendChild(b);
+    });
+    var n=size(mode);
+    $("startBtn").textContent="Start test: "+n+" questions, "+Math.ceil(n*SEC/60)+" min";
+    bestLine();
+  }
+  function bestLine(){
+    var v=null;try{v=localStorage.getItem("dks-best-"+mode);}catch(e){}
+    $("bestLine").textContent=v?("Your best score on this test: "+v+"%"):"";
+  }
+
+  function begin(list,isReview){
+    reviewing=!!isReview;
+    quiz=list.map(prep);cur=0;score=0;missed=[];
+    show("quizScreen");render();startTimer(quiz.length*SEC);
+  }
+  function startTimer(total){
+    clearInterval(timer);left=total;
+    var el=$("timer");el.textContent=fmt(left);el.classList.remove("low");
+    timer=setInterval(function(){
+      left--;
+      if(left<=0){left=0;el.textContent=fmt(0);finish(true);return;}
+      el.textContent=fmt(left);
+      if(left<=Math.min(120,quiz.length*3))el.classList.add("low");
+    },1000);
+  }
+  function render(){
+    answered=false;var q=quiz[cur];
+    $("qCounter").textContent="Question "+(cur+1)+" / "+quiz.length;
+    $("qScore").textContent="Score: "+score;
+    $("fill").style.width=((cur/quiz.length)*100)+"%";
+    $("qCat").textContent=q.cat;
+    var v=$("qVisual");v.innerHTML=q.img||"";v.hidden=!q.img;
+    $("qText").textContent=q.q;
+    var fb=$("qFb");fb.hidden=true;fb.textContent="";
+    var box=$("qOpts");box.innerHTML="";
+    q.opts.forEach(function(o,i){
+      var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o.text;
+      b.onclick=function(){choose(b,o,q);};
+      box.appendChild(b);
+    });
+    var nb=$("nextBtn");nb.disabled=true;nb.textContent=(cur===quiz.length-1)?"Finish":"Next";
+  }
+  function choose(btn,o,q){
+    if(answered)return;answered=true;
+    var btns=document.querySelectorAll("#qOpts .opt");
+    var right=q.opts.filter(function(x){return x.correct;})[0];
+    btns.forEach(function(b){b.classList.add("locked");if(b.textContent===right.text)b.classList.add("correct");});
+    var msg;
+    if(o.correct){score++;msg="Correct.";}
+    else{btn.classList.add("wrong");missed.push(q);msg="Not quite. The answer is: "+right.text+".";}
+    if(q.explain)msg+=" "+q.explain;
+    var fb=$("qFb");fb.textContent=msg;fb.hidden=false;
+    $("qScore").textContent="Score: "+score;
+    $("nextBtn").disabled=false;
+  }
+  function next(){
+    if($("nextBtn").disabled)return;
+    if(cur<quiz.length-1){cur++;render();}else finish(false);
+  }
+  function finish(timedOut){
+    clearInterval(timer);
+    if(timedOut){for(var i=(answered?cur+1:cur);i<quiz.length;i++)missed.push(quiz[i]);}
+    show("resultScreen");
+    var total=quiz.length,pct=Math.round(score/total*100);
+    $("pct").textContent=pct+"%";$("frac").textContent=score+"/"+total;
+    $("okN").textContent=score;$("badN").textContent=total-score;
+    var c=2*Math.PI*52,arc=$("arc");arc.style.strokeDasharray="0 "+c;
+    setTimeout(function(){arc.style.strokeDasharray=((pct/100)*c)+" "+c;},80);
+    var m=$("resultMsg"),s=$("resultSub");
+    if(timedOut){m.textContent="Time is up";s.textContent="Questions you did not reach count as missed.";}
+    else if(pct>=90){m.textContent="Outstanding";s.textContent="You know the Highway Code very well.";}
+    else if(pct>=70){m.textContent="Pass, well done";s.textContent="That is a passing score. Keep practising to stay sharp.";}
+    else if(pct>=50){m.textContent="Good effort";s.textContent="Review the questions you missed and try again.";}
+    else{m.textContent="Keep studying";s.textContent="Go through your student book, then retake the test.";}
+    $("reviewBtn").hidden=missed.length===0;
+    if(!reviewing&&!timedOut){
+      try{var k="dks-best-"+mode,b=+localStorage.getItem(k)||0;if(pct>b)localStorage.setItem(k,String(pct));}catch(e){}
+    }
+  }
+
+  $("startBtn").onclick=function(){begin(pool(mode),false);};
+  $("nextBtn").onclick=next;
+  $("retakeBtn").onclick=function(){begin(pool(mode),false);};
+  $("reviewBtn").onclick=function(){if(missed.length)begin(missed,true);};
+  $("menuBtn").onclick=function(){clearInterval(timer);show("startScreen");renderModes();};
+  document.addEventListener("keydown",function(e){
+    if($("quizScreen").hidden)return;
+    if(!answered&&/^[1-3]$/.test(e.key)){var b=document.querySelectorAll("#qOpts .opt")[+e.key-1];if(b)b.click();}
+    else if(answered&&(e.key==="Enter"||e.key==="ArrowRight")){e.preventDefault();next();}
+  });
+  renderModes();
+
+  /* ---- cost planner ---- */
+  var L=$("lessons");
+  function money(n){return "$"+n.toFixed(2);}
+  function calc(){
+    var n=Math.max(0,Math.min(60,parseInt(L.value,10)||0));
+    var total=n*6,parts=[n+" lesson"+(n===1?"":"s")+" × $6.00"];
+    document.querySelectorAll(".extra").forEach(function(x){
+      if(x.checked){total+=+x.getAttribute("data-p");parts.push(x.parentNode.querySelector("span").textContent);}
+    });
+    $("sum").textContent=money(total);$("sumNote").textContent=parts.join(" + ");
+  }
+  L.addEventListener("input",calc);
+  document.querySelectorAll(".extra").forEach(function(x){x.addEventListener("change",calc);});
+  $("lessMinus").onclick=function(){L.value=Math.max(0,(parseInt(L.value,10)||0)-1);calc();};
+  $("lessPlus").onclick=function(){L.value=Math.min(60,(parseInt(L.value,10)||0)+1);calc();};
+  calc();
+
+  /* ---- copy buttons ---- */
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.onclick=function(){
+      var el=$(b.getAttribute("data-copy")),t=el.textContent;
+      function done(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1400);}
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected";setTimeout(function(){b.textContent="Copy";},1400);}
+      try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}
+    };
+  });
+})();
+</script>
+
+</body>
+</html>
